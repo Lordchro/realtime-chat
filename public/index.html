@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Temps Réel</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Écran de connexion : pseudo + choix du salon -->
+  <section id="login-screen" class="login-screen">
+    <div class="login-card">
+      <h1>💬 Chat Temps Réel</h1>
+      <p class="subtitle">Choisis ton pseudo et un salon pour commencer</p>
+      <form id="login-form">
+        <label for="pseudo-input">Pseudo</label>
+        <input
+          type="text"
+          id="pseudo-input"
+          placeholder="Ex : Neo"
+          maxlength="30"
+          autocomplete="off"
+          required
+        />
+        <label for="room-select">Salon</label>
+        <select id="room-select">
+          <option value="Général" selected>Général</option>
+          <option value="Tech">Tech</option>
+          <option value="Gaming">Gaming</option>
+        </select>
+        <button type="submit" id="join-btn">Rejoindre le salon</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Interface de chat -->
+  <section id="chat-screen" class="chat-screen hidden">
+    <aside class="sidebar">
+      <h2># <span id="current-room-name"></span></h2>
+      <h3>Utilisateurs connectés</h3>
+      <ul id="user-list"></ul>
+      <button id="leave-btn" class="leave-btn" type="button">⏻ Quitter le salon</button>
+    </aside>
+    <main class="chat-main">
+      <header class="chat-header">
+        <span id="chat-title">Salon #<span id="chat-room-name"></span></span>
+        <span id="connection-status" class="status connected">● Connecté</span>
+      </header>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="typing-indicator" class="typing-indicator hidden" aria-live="polite"></div>
+      <footer class="chat-input-bar">
+        <input
+          type="text"
+          id="message-input"
+          placeholder="Écris ton message…"
+          maxlength="2000"
+          autocomplete="off"
+        />
+        <button id="send-btn" type="button" aria-label="Envoyer">➤</button>
+      </footer>
+    </main>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/client.js"></script>
+</body>
+</html>
